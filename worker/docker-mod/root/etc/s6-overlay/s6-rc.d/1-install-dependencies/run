@@ -1,14 +1,15 @@
 #!/usr/bin/with-contenv bash
 
+echo "**** install runtime packages ****"
+echo "**** apt-get update ****"
+apt-get update
+echo "**** install binutils, libatomic1, file, unzip ****"
+apt-get install -y binutils libatomic1 file unzip
+
 if which node > /dev/null
 then
     echo "**** node is installed, skipping... ****"
 else
-    echo "**** install runtime packages ****"
-    echo "**** apt-get update ****"
-    apt-get update
-    echo "**** install binutils, libatomic1, file, unzip ****"
-    apt-get install -y binutils libatomic1 file unzip
     echo "**** install 'n' ****"
     curl -L https://raw.githubusercontent.com/tj/n/master/bin/n -o n
     echo "**** install nodejs ****"
